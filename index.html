@@ -561,13 +561,13 @@
     }
 
     .ready-title {
-      font-size: 20px;
+      font-size: calc(var(--fs-base) * 1.25);
       font-weight: 800;
       margin: 0 0 8px 0;
     }
 
     .ready-desc {
-      font-size: 14.5px;
+      font-size: calc(var(--fs-base) * 0.92);
       color: var(--text-secondary);
       margin: 0 0 18px 0;
     }
@@ -586,7 +586,7 @@
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      font-size: 14px;
+      font-size: calc(var(--fs-base) * 0.9);
       color: var(--text-secondary);
     }
 
@@ -674,7 +674,7 @@
     }
 
     .verdict-title {
-      font-size: 20px;
+      font-size: calc(var(--fs-base) * 1.25);
       font-weight: 800;
       line-height: 1.25;
       margin: 0 0 4px 0;
@@ -685,7 +685,7 @@
     .safe .verdict-title { color: var(--safe-dark); }
 
     .verdict-subtitle {
-      font-size: 14px;
+      font-size: calc(var(--fs-base) * 0.9);
       font-weight: 600;
       color: var(--text-secondary);
       margin: 0;
@@ -772,12 +772,12 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 14.5px;
+      font-size: calc(var(--fs-base) * 0.94);
       color: var(--text-primary);
     }
 
     .step-badge {
-      font-size: 15px;
+      font-size: calc(var(--fs-base) * 0.95);
       line-height: 1.3;
       flex-shrink: 0;
     }
@@ -790,7 +790,7 @@
       border-radius: var(--radius-md);
       padding: 14px 16px;
       margin-bottom: 14px;
-      font-size: 14.5px;
+      font-size: calc(var(--fs-base) * 0.94);
       color: #881337;
       line-height: 1.65;
     }
@@ -1197,7 +1197,7 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">📩 Paste Incoming SMS</h2>
-            <span class="chip-muted">Private &bull; Runs Locally</span>
+            <span class="chip-muted">Rule-Based Prototype &bull; Local</span>
           </div>
 
           <div class="textarea-wrap">
@@ -1254,16 +1254,20 @@
             <div class="mini-stats-grid">
               <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px 10px; text-align:center;">
                 <div style="font-size:20px; font-weight:800; color:#15803d;">100%</div>
-                <div style="font-size:11.5px; font-weight:700; color:#166534;">Local Scams Caught</div>
+                <div style="font-size:11.5px; font-weight:700; color:#166534;">Notebook V2 Local Catch</div>
               </div>
               <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px 10px; text-align:center;">
                 <div style="font-size:20px; font-weight:800; color:#1d4ed8;">0.30</div>
-                <div style="font-size:11.5px; font-weight:700; color:#1e40af;">Safety Threshold</div>
+                <div style="font-size:11.5px; font-weight:700; color:#1e40af;">Model Safety Threshold</div>
               </div>
               <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:12px 10px; text-align:center;">
                 <div style="font-size:20px; font-weight:800; color:#c2410c;">0 Data</div>
                 <div style="font-size:11.5px; font-weight:700; color:#9a3412;">Sent to External Server</div>
               </div>
+            </div>
+
+            <div style="margin-top:12px; font-size:12px; color:var(--text-muted); background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 12px; line-height:1.45;">
+              <strong>Prototype Note:</strong> This browser checker is a rule-based UI prototype modeled on V2 semantic tokens. The reported accuracy (98.83%), 100% local catch rate, and 0.30 threshold validate the evaluated Python Naive Bayes model in the project notebook, not these client-side heuristics.
             </div>
           </div>
 
@@ -1306,10 +1310,13 @@
 
             <div class="inspector-box">
               <div class="inspector-head">
-                <span>Version 2 Semantic Token Stream</span>
-                <span>Threshold: 0.30 Safety Bias</span>
+                <span>Semantic Token Stream (Rule Prototype)</span>
+                <span>Notebook NB Model &bull; 0.30 Bias</span>
               </div>
               <div id="tokenStream" class="token-stream"></div>
+            </div>
+            <div style="margin-top:8px; font-size:11.5px; color:var(--text-muted); line-height:1.4;">
+              <strong>Prototype Disclosure:</strong> Browser verdicts come from fixed semantic-token rules for live demonstration; reported metrics evaluate the Python Naive Bayes classifier.
             </div>
           </div>
         </div>
@@ -1610,33 +1617,41 @@
         clues.push('🔐 Account / Reference Code');
       }
 
-      const urgencyTerms = ['urgent', 'immediately', 'tonight', 'within 24', 'today', 'cutoff', 'disconnect', 'blocked', 'suspended', 'expire', 'expiring', 'summons', 'court', 'penalty'];
+      const urgencyTerms = ['urgent', 'immediately', 'tonight', 'within 24', 'cutoff', 'disconnect', 'blocked', 'suspended', 'expire', 'expiring', 'summons', 'court', 'penalty'];
       const matchedUrgency = urgencyTerms.filter(w => cleaned.includes(w));
+      const hasDeadlineToday = /\b(?:expir(?:e|ing)|blocked?|suspend(?:ed)?|deactivat(?:e|ed)|disconnect(?:ed)?|update|verify|pay|act|due|by|before|last day|final)\b[^.?!]{0,40}\btoday\b|\btoday\b[^.?!]{0,30}\b(?:deadline|last day|or your|blocked|suspended|deactivated|disconnected|expire|expiring)\b/i.test(cleaned);
+      if (hasDeadlineToday) {
+        matchedUrgency.push('deadline today');
+      }
       if (matchedUrgency.length > 0) {
         score += 3;
         clues.push('⏱️ Artificial Urgency / Threat');
       }
 
-      const baitTerms = ['kyc', 'lottery', 'winner', 'congrats', 'kbc', 'customs', 'parcel', 'upi', 'whatsapp', 'telegram', 'apk', 'work from home', 'earn', 'subsidy', 'reward points', 'e-challan'];
+      const baitTerms = ['kyc', 'lottery', 'winner', 'congrats', 'kbc', 'customs', 'parcel', 'upi', 'whatsapp', 'telegram', 'apk', 'work from home', 'earn', 'subsidy', 'reward points', 'e-challan', 'processing fee', 'prize'];
       const matchedBait = baitTerms.filter(w => cleaned.includes(w));
       if (matchedBait.length > 0) {
         score += 2.5;
         clues.push('🎣 Known Indian Scam Hook (' + matchedBait[0].toUpperCase() + ')');
       }
 
-      const isBankCredit = (cleaned.includes('credited') || cleaned.includes('available balance') || cleaned.includes('avail balance'))
-        && !cleaned.includes('token_url')
-        && !cleaned.includes('click')
-        && !cleaned.includes('call')
-        && matchedUrgency.length === 0;
+      const hasBankCreditCue = cleaned.includes('credited') || cleaned.includes('available balance') || cleaned.includes('avail balance');
+      const hasThreatSignals = cleaned.includes('token_url')
+        || cleaned.includes('token_phone')
+        || matchedUrgency.length > 0
+        || matchedBait.length > 0
+        || /\b(?:click|call|pay)\b/i.test(cleaned);
 
-      if (isBankCredit) {
-        score -= 4.5;
+      if (hasBankCreditCue && !hasThreatSignals) {
+        score = Math.max(0, score - 4.5);
+      } else if (hasBankCreditCue) {
+        // Bounded adjustment only; never bypasses active scam, callback, or fee signals
+        score = Math.max(0, score - 1);
       }
 
-      // Map score cleanly to probability-like threat scale aligned with 0.30 asymmetric threshold
+      // Map fixed prototype score onto a 0-99 display scale
       let riskPct = 6;
-      if (!isBankCredit && score > 0) {
+      if (score > 0) {
         riskPct = Math.min(99, Math.max(12, Math.round(18 + score * 13.5)));
       }
 

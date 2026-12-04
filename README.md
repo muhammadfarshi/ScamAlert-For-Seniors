@@ -88,7 +88,7 @@ Evaluated on the held-out 20% UCI test partition (**1,115 SMS**, including **149
 
 ```text
 ScamAlert-For-Seniors/
-├── index.html                           # Live web app entry point (GitHub Pages)
+├── index.html                           # Rule-based browser UI prototype (GitHub Pages)
 ├── README.md
 ├── .gitignore
 ├── 01_Empathise/
@@ -100,13 +100,13 @@ ScamAlert-For-Seniors/
 │   ├── SMSSpamCollection                # UCI SMS Spam Collection (5,574 SMS)
 │   └── local_scams.csv                  # 12 curated Indian regional scam SMS (PII redacted)
 ├── 04_Notebook/
-│   └── ScamAlert_Farsheen_Sana.ipynb    # Fully executed notebook (EDA, V1, V2, threshold tuning)
+│   └── ScamAlert_Farsheen_Sana.ipynb    # Evaluated Naive Bayes notebook (EDA, V1, V2, 0.30 tuning)
 ├── 05_Final/
 │   ├── ScamAlert_Farsheen_Sana_Demo.mp4 # 1080p narrated walkthrough demo video (1m 13s)
 │   ├── ScamAlert_Farsheen_Sana_Report.pdf/.html/.md   # 4-page Design Thinking project report
 │   ├── ScamAlert_Farsheen_Sana_Slides.pdf/.html/.md   # 6-slide presentation deck
 │   ├── demo_video_script.md             # Dual-speaker timed presentation script
-│   └── interactive_demo.html            # Standalone senior-friendly UI demo prototype
+│   └── interactive_demo.html            # Standalone rule-based senior-friendly UI prototype
 └── _scripts/                            # Reproducible automation scripts for audio, frames & MP4
     ├── gen_audio.py
     ├── generate_video_scenes_html.py
@@ -120,10 +120,10 @@ ScamAlert-For-Seniors/
 
 ## 🚀 Exploring & Running the Project
 
-1. **Try Live Online:** Visit https://muhammadfarshi.github.io/ScamAlert-For-Seniors/ to test suspicious messages directly in the senior-accessible web app.
+1. **Try Live UI Prototype Online:** Visit https://muhammadfarshi.github.io/ScamAlert-For-Seniors/ to preview the senior-accessible browser checker. *(Note: Both [`index.html`](index.html) and [`05_Final/interactive_demo.html`](05_Final/interactive_demo.html) are client-side **rule-based prototypes** using fixed semantic-token weights rather than running the Python `MultinomialNB` model; the reported accuracy, catch rate, and tuned `0.30` threshold validate the notebook classifier in step 4, not the browser prototype's verdicts.)*
 2. **Watch the Demo Video:** Open [`05_Final/ScamAlert_Farsheen_Sana_Demo.mp4`](05_Final/ScamAlert_Farsheen_Sana_Demo.mp4) for a narrated 1080p walkthrough of the research, failure analysis, tokenizer architecture, and senior warning UI.
-3. **Try Offline Locally:** Open [`index.html`](index.html) or [`05_Final/interactive_demo.html`](05_Final/interactive_demo.html) directly in any browser to test sample SMS messages and preview the bilingual STOP warning interface.
-4. **Run the ML Notebook:** Open [`04_Notebook/ScamAlert_Farsheen_Sana.ipynb`](04_Notebook/ScamAlert_Farsheen_Sana.ipynb) in Google Colab or Jupyter (`pandas`, `scikit-learn`, `matplotlib`, `seaborn`) and execute all cells against `03_Data/`.
+3. **Run Offline Rule Prototype Locally:** Open [`index.html`](index.html) or [`05_Final/interactive_demo.html`](05_Final/interactive_demo.html) directly in any browser to test sample SMS messages and preview the bilingual STOP warning interface.
+4. **Run the Evaluated ML Notebook:** Open [`04_Notebook/ScamAlert_Farsheen_Sana.ipynb`](04_Notebook/ScamAlert_Farsheen_Sana.ipynb) in Google Colab or Jupyter (`pandas`, `scikit-learn`, `matplotlib`, `seaborn`) and execute all cells against `03_Data/` to reproduce the reported Naive Bayes evaluation metrics.
 5. **Read the Report & Slides:** View [`05_Final/ScamAlert_Farsheen_Sana_Report.pdf`](05_Final/ScamAlert_Farsheen_Sana_Report.pdf) and [`05_Final/ScamAlert_Farsheen_Sana_Slides.pdf`](05_Final/ScamAlert_Farsheen_Sana_Slides.pdf).
 
 ---
