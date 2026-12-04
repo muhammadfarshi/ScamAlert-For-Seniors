@@ -5,6 +5,7 @@
 [![Course](https://img.shields.io/badge/Course-25ESHS01%20Design%20Thinking-2563eb?style=flat-square)](#)
 [![Program](https://img.shields.io/badge/Program-B.Tech%20CSE%20(Sem%20III)-0f172a?style=flat-square)](#)
 [![Local%20Scam%20Catch%20Rate](https://img.shields.io/badge/Local%20Scam%20Catch%20Rate-100%25%20(6%2F6)-059669?style=flat-square)](#)
+[![Live%20Demo](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-1d4ed8?style=flat-square)](https://muhammadfarshi.github.io/ScamAlert-For-Seniors/)
 [![Python](https://img.shields.io/badge/Python-scikit--learn%20%7C%20Naive%20Bayes-f59e0b?style=flat-square)](#)
 
 > *"I was a school headmaster for 32 years. I taught hundreds of students. But this tiny phone makes me feel like an illiterate child who cannot even read a letter safely."*  
@@ -89,6 +90,7 @@ Evaluated on the held-out 20% UCI test partition (**1,115 SMS**, including **149
 
 ```text
 ScamAlert-For-Seniors/
+├── index.html                           # Live web app entry point (GitHub Pages)
 ├── README.md
 ├── .gitignore
 ├── 01_Empathise/
@@ -120,10 +122,11 @@ ScamAlert-For-Seniors/
 
 ## 🚀 Exploring & Running the Project
 
-1. **Watch the Demo Video:** Open [`05_Final/ScamAlert_Farsheen_Sana_Demo.mp4`](05_Final/ScamAlert_Farsheen_Sana_Demo.mp4) for a narrated 1080p walkthrough of the research, failure analysis, tokenizer architecture, and senior warning UI.
-2. **Try the Interactive Prototype:** Open [`05_Final/interactive_demo.html`](05_Final/interactive_demo.html) directly in any browser to test sample SMS messages and preview the bilingual STOP warning interface.
-3. **Run the ML Notebook:** Open [`04_Notebook/ScamAlert_Farsheen_Sana.ipynb`](04_Notebook/ScamAlert_Farsheen_Sana.ipynb) in Google Colab or Jupyter (`pandas`, `scikit-learn`, `matplotlib`, `seaborn`) and execute all cells against `03_Data/`.
-4. **Read the Report & Slides:** View [`05_Final/ScamAlert_Farsheen_Sana_Report.pdf`](05_Final/ScamAlert_Farsheen_Sana_Report.pdf) and [`05_Final/ScamAlert_Farsheen_Sana_Slides.pdf`](05_Final/ScamAlert_Farsheen_Sana_Slides.pdf).
+1. **Try Live Online:** Visit https://muhammadfarshi.github.io/ScamAlert-For-Seniors/ to test suspicious messages directly in the senior-accessible web app.
+2. **Watch the Demo Video:** Open [`05_Final/ScamAlert_Farsheen_Sana_Demo.mp4`](05_Final/ScamAlert_Farsheen_Sana_Demo.mp4) for a narrated 1080p walkthrough of the research, failure analysis, tokenizer architecture, and senior warning UI.
+3. **Try Offline Locally:** Open [`index.html`](index.html) or [`05_Final/interactive_demo.html`](05_Final/interactive_demo.html) directly in any browser to test sample SMS messages and preview the bilingual STOP warning interface.
+4. **Run the ML Notebook:** Open [`04_Notebook/ScamAlert_Farsheen_Sana.ipynb`](04_Notebook/ScamAlert_Farsheen_Sana.ipynb) in Google Colab or Jupyter (`pandas`, `scikit-learn`, `matplotlib`, `seaborn`) and execute all cells against `03_Data/`.
+5. **Read the Report & Slides:** View [`05_Final/ScamAlert_Farsheen_Sana_Report.pdf`](05_Final/ScamAlert_Farsheen_Sana_Report.pdf) and [`05_Final/ScamAlert_Farsheen_Sana_Slides.pdf`](05_Final/ScamAlert_Farsheen_Sana_Slides.pdf).
 
 ---
 
