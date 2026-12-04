@@ -2,8 +2,6 @@
 
 **Human-Centered SMS Fraud Detection & Plain-Language Safety Advisor for Elderly Citizens**
 
-[![Course](https://img.shields.io/badge/Course-25ESHS01%20Design%20Thinking-2563eb?style=flat-square)](#)
-[![Program](https://img.shields.io/badge/Program-B.Tech%20CSE%20(Sem%20III)-0f172a?style=flat-square)](#)
 [![Local%20Scam%20Catch%20Rate](https://img.shields.io/badge/Local%20Scam%20Catch%20Rate-100%25%20(6%2F6)-059669?style=flat-square)](#)
 [![Live%20Demo](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-1d4ed8?style=flat-square)](https://muhammadfarshi.github.io/ScamAlert-For-Seniors/)
 [![Python](https://img.shields.io/badge/Python-scikit--learn%20%7C%20Naive%20Bayes-f59e0b?style=flat-square)](#)
