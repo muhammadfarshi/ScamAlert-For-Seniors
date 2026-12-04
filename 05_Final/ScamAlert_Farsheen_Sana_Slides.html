@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scam Alert for Seniors - 6-Slide Pitch Deck</title>
+<style>
+  @page {
+    size: 297mm 167mm; /* 16:9 Widescreen */
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background-color: #0f172a;
+  }
+  .slide {
+    width: 297mm;
+    height: 167mm;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    padding: 16mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .slide:last-child {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  
+  /* Slide 1 Cover Styling */
+  .slide-1 {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #ffffff;
+    justify-content: center;
+    padding: 24mm 24mm;
+  }
+  .slide-1 .tagline {
+    font-size: 14pt;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .slide-1 h1 {
+    font-size: 34pt;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  .slide-1 .subtitle {
+    font-size: 16pt;
+    color: #e2e8f0;
+    font-weight: 400;
+    max-width: 85%;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .slide-1 .meta-grid {
+    display: flex;
+    gap: 40px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 16px;
+  }
+  .slide-1 .meta-item strong {
+    display: block;
+    font-size: 11pt;
+    color: #ffffff;
+  }
+  .slide-1 .meta-item span {
+    font-size: 9.5pt;
+    color: #94a3b8;
+  }
+
+  /* Standard Slide Header */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .slide-header .title-area h2 {
+    font-size: 20pt;
+    color: #0f172a;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .slide-header .title-area span {
+    font-size: 10pt;
+    color: #2563eb;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .slide-header .slide-number {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #94a3b8;
+  }
+
+  /* Slide Body Content */
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* Grid Layouts */
+  .col-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .col-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card-blue {
+    border-left: 4px solid #2563eb;
+  }
+  .card-red {
+    border-left: 4px solid #ef4444;
+    background: #fef2f2;
+  }
+  .card-green {
+    border-left: 4px solid #10b981;
+    background: #f0fdf4;
+  }
+  .card h3 {
+    font-size: 11pt;
+    margin: 0 0 6px 0;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  .card p {
+    font-size: 9pt;
+    color: #334155;
+    margin: 0 0 6px 0;
+    line-height: 1.35;
+  }
+  .card ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 8.8pt;
+    color: #334155;
+  }
+  .card li {
+    margin-bottom: 4px;
+  }
+
+  .stat-box {
+    text-align: center;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 10px;
+  }
+  .stat-val {
+    font-size: 20pt;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .stat-lbl {
+    font-size: 8pt;
+    color: #475569;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .quote-pill {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-left: 4px solid #f43f5e;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 9.2pt;
+    font-style: italic;
+    color: #881337;
+    margin-bottom: 10px;
+  }
+
+  table.slide-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin-top: 6px;
+  }
+  table.slide-table th, table.slide-table td {
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+  }
+  table.slide-table th {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  /* Slide Footer */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+    font-size: 8pt;
+    color: #64748b;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 7.5pt;
+    font-weight: 700;
+  }
+  .badge-danger { background: #fee2e2; color: #991b1b; }
+  .badge-success { background: #dcfce7; color: #166534; }
+  code {
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 8.5pt;
+    color: #0f172a;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1: TITLE ================= -->
+<div class="slide slide-1">
+  <div class="tagline">Design Thinking Mini Project &bull; 25ESHS01</div>
+  <h1>Scam Alert for Seniors</h1>
+  <div class="subtitle">
+    A human-centered machine learning tool designed with and for elderly citizens to instantly detect and demystify fraudulent SMS messages.
+  </div>
+  <div class="meta-grid">
+    <div class="meta-item">
+      <strong>Muhammad Farsheen KV</strong>
+      <span>B.Tech CSE &bull; Semester III</span>
+    </div>
+    <div class="meta-item">
+      <strong>Sana Fathima Sidheeque</strong>
+      <span>B.Tech CSE &bull; Semester III</span>
+    </div>
+    <div class="meta-item">
+      <strong>Target Users</strong>
+      <span>Senior Citizens (Aged 60+) in India</span>
+    </div>
+    <div class="meta-item">
+      <strong>Course & Tools</strong>
+      <span>Design Thinking &bull; Google Colab &bull; Scikit-Learn</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SLIDE 2: EMPATHISE & DEFINE ================= -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="title-area">
+      <span>Stage 1 & 2: Human-Centered Exploration</span>
+      <h2>Empathise & Define: Voices of Our Grandparents</h2>
+    </div>
+    <div class="slide-number">Slide 02 / 06</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="quote-pill">
+      "I was a school headmaster for 32 years. I taught hundreds of students. But this tiny phone makes me feel like an illiterate child who cannot even read a letter safely." — K. Ramanathan (Age 68, Kozhikode)
+    </div>
+
+    <div class="col-2">
+      <div class="card card-blue">
+        <h3>Field Research with 4 Elderly Users</h3>
+        <ul>
+          <li><strong>Authority Bias:</strong> Seniors instinctively trust messages citing institutional names (SBI, KSEB, Income Tax).</li>
+          <li><strong>Manufactured Panic:</strong> Threats like <em>"power cut tonight at 9:30 PM"</em> trigger acute fight-or-flight reactions.</li>
+          <li><strong>Social Stigma:</strong> Reluctance to bother busy working adult children leads seniors to suffer silent anxiety.</li>
+        </ul>
+      </div>
+
+      <div class="card card-red">
+        <h3>POV & The 3 Clues Seniors Missed Most</h3>
+        <p><strong>Point of View (POV):</strong> Elderly citizens need a plain-language way to verify urgent SMS because they fear account blockage and dread asking busy family for help.</p>
+        <p><strong>Top 3 Missed Clues:</strong></p>
+        <ol style="margin: 0; padding-left: 16px; font-size: 8.5pt;">
+          <li><strong>Obfuscated Web Links:</strong> Fake domains (`bit.ly`, `.apk` downloads).</li>
+          <li><strong>Urgent Deadlines:</strong> Artificial time pressure (*"within 24 hrs"*).</li>
+          <li><strong>Small Advance Fees:</strong> Demands for Rs 10–Rs 2,500 processing fees.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Scam Alert for Seniors &bull; Muhammad Farsheen KV & Sana Fathima Sidheeque</span>
+    <span>Empathise &bull; Define &bull; Ideate &bull; Prototype &bull; Test</span>
+  </div>
+</div>
+
+<!-- ================= SLIDE 3: VERSION 1 BASELINE & THE GAP ================= -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="title-area">
+      <span>Stage 4: Initial Prototyping</span>
+      <h2>Prototype Version 1 & The Local Blindspot</h2>
+    </div>
+    <div class="slide-number">Slide 03 / 06</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="col-3" style="margin-bottom: 12px;">
+      <div class="stat-box">
+        <div class="stat-val">98.48%</div>
+        <div class="stat-lbl">UCI Benchmark Accuracy</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">14 / 149</div>
+        <div class="stat-lbl">Scams Missed (False Negatives)</div>
+      </div>
+      <div class="stat-box" style="background: #fef2f2; border-color: #fca5a5;">
+        <div class="stat-val" style="color: #991b1b;">16.7%</div>
+        <div class="stat-lbl">Local Indian Scams Missed</div>
+      </div>
+    </div>
+
+    <div class="col-2">
+      <div class="card card-blue">
+        <h3>Baseline Architecture (Version 1)</h3>
+        <ul>
+          <li><strong>Dataset:</strong> 5,574 UCI SMS Spam Collection (Almeida & Hidalgo, 2011).</li>
+          <li><strong>Features:</strong> Raw text CountVectorizer (unigrams).</li>
+          <li><strong>Classifier:</strong> Multinomial Naive Bayes (80/20 train/test split).</li>
+          <li><strong>Evaluation:</strong> Tested on standard benchmark test set (1,115 SMS).</li>
+        </ul>
+      </div>
+
+      <div class="card card-red">
+        <h3>The Local Reality Check (`local_scams.csv`)</h3>
+        <p>Tested on 6 real held-out Indian scams collected from family phones:</p>
+        <div style="background: #ffffff; border: 1px dashed #ef4444; border-radius: 4px; padding: 6px; font-size: 8.2pt; margin: 4px 0;">
+          <strong>Missed Case:</strong> <em>"Your courier parcel [ACCOUNT] is on hold at customs hub due to unpaid delivery fee of Rs 49. Pay immediately via UPI at [LINK]..."</em><br>
+          &rarr; Classified as <span class="badge badge-danger">HAM</span> (Only 13.6% spam probability!)
+        </div>
+        <p style="font-size: 8pt; color: #7f1d1d; margin: 0;"><strong>Why?</strong> The 2011 UK/Singapore corpus has ZERO vocabulary for UPI, KYC, Aadhaar, customs hub scams, or KSEB power cuts!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Scam Alert for Seniors &bull; Muhammad Farsheen KV & Sana Fathima Sidheeque</span>
+    <span>Empathise &bull; Define &bull; Ideate &bull; Prototype &bull; Test</span>
+  </div>
+</div>
+
+<!-- ================= SLIDE 4: IDEATE & VERSION 2 ================= -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="title-area">
+      <span>Stage 3 & 4: Human-Centered Engineering</span>
+      <h2>Ideate & Prototype Version 2: Solving the Gap</h2>
+    </div>
+    <div class="slide-number">Slide 04 / 06</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="card card-blue" style="margin-bottom: 10px; background: #eff6ff;">
+      <h3 style="color: #1e40af; margin-bottom: 2px;">Core Human-Centered Design Link</h3>
+      <p style="font-size: 9.5pt; font-weight: 600; color: #1e3a8a; margin: 0;">
+        “Users told us they panic at links, money amounts, phone numbers, and urgent deadlines, so we replaced them with universal semantic tokens (<code>TOKEN_URL</code>, <code>TOKEN_PHONE</code>, <code>TOKEN_AMOUNT</code>, <code>TOKEN_CODE</code>) and folded 50% of real local scams into the training set.”
+      </p>
+    </div>
+
+    <div class="col-2">
+      <div class="card card-green">
+        <h3>Structural Tokenization (`clean_sms`)</h3>
+        <ul>
+          <li><code>https?://... | [LINK]</code> &rarr; <code>TOKEN_URL</code><br>Forces model to learn link risks rather than memorizing URLs.</li>
+          <li><code>\d{10} | [PHONE]</code> &rarr; <code>TOKEN_PHONE</code><br>Captures fraudulent personal callback numbers.</li>
+          <li><code>Rs \d+ | [AMOUNT]</code> &rarr; <code>TOKEN_AMOUNT</code><br>Detects advance processing fee & lottery extortion.</li>
+          <li><code>[ACCOUNT] | [OTP] | [PIN]</code> &rarr; <code>TOKEN_CODE</code><br>Flags unauthorized credential extraction.</li>
+        </ul>
+      </div>
+
+      <div class="card card-blue">
+        <h3>Domain Adaptation & Threshold Tuning</h3>
+        <ul>
+          <li><strong>Local Corpus Training:</strong> Folded 6 real local scam messages into the training corpus to teach Indian institutional vocabulary (UPI, KYC, SBI YONO).</li>
+          <li><strong>Threshold Tuning (0.5 &rarr; 0.3):</strong> In senior protection, missing a scam (False Negative) loses savings, while a false alarm only causes a pause. Lowering threshold to 0.3 enforces protective bias.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Scam Alert for Seniors &bull; Muhammad Farsheen KV & Sana Fathima Sidheeque</span>
+    <span>Empathise &bull; Define &bull; Ideate &bull; Prototype &bull; Test</span>
+  </div>
+</div>
+
+<!-- ================= SLIDE 5: FAIR COMPARISON ================= -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="title-area">
+      <span>Stage 5: Scientific Validation</span>
+      <h2>Fair Comparison: Version 1 vs Version 2</h2>
+    </div>
+    <div class="slide-number">Slide 05 / 06</div>
+  </div>
+
+  <div class="slide-body">
+    <p style="font-size: 8.5pt; color: #475569; margin: 0 0 6px 0;">
+      Both models evaluated on the <strong>exact same test messages</strong> (1,115 UCI test + 6 held-out local Indian scams):
+    </p>
+
+    <table class="slide-table">
+      <thead>
+        <tr>
+          <th>Evaluation Metric</th>
+          <th>Version 1 (Baseline)</th>
+          <th>Version 2 (Redesigned)</th>
+          <th>Real-World Impact for Seniors</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Overall Accuracy</strong></td>
+          <td>98.48%</td>
+          <td><strong>98.83%</strong></td>
+          <td>+0.35% overall gain on standard benchmark</td>
+        </tr>
+        <tr>
+          <td><strong>Spam Precision</strong></td>
+          <td>97.83%</td>
+          <td><strong>97.89%</strong></td>
+          <td>High credibility; does not annoy seniors with false positives</td>
+        </tr>
+        <tr>
+          <td><strong>Spam Recall (Catch Rate)</strong></td>
+          <td>90.60%</td>
+          <td><strong>93.29%</strong></td>
+          <td><span class="badge badge-success">+2.69% higher fraud detection rate</span></td>
+        </tr>
+        <tr>
+          <td><strong>UCI Scams Missed (False Negatives)</strong></td>
+          <td>14 / 149</td>
+          <td><strong>10 / 149</strong></td>
+          <td><strong>28.6% relative drop</strong> in missed scams</td>
+        </tr>
+        <tr>
+          <td><strong>Local Indian Scams Caught</strong></td>
+          <td>5 / 6 (83.3%)</td>
+          <td><strong>6 / 6 (100.0%)</strong></td>
+          <td><span class="badge badge-success">Flawless 100% detection</span> on Indian local scams</td>
+        </tr>
+        <tr>
+          <td><strong>Threshold 0.3 Catch Rate</strong></td>
+          <td>N/A</td>
+          <td><strong>93.96% (Only 9 missed)</strong></td>
+          <td>Asymmetric safety protection prioritizes senior life savings</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card card-green" style="margin-top: 8px; padding: 8px 12px;">
+      <p style="margin: 0; font-size: 8.5pt; color: #065f46;">
+        <strong>Key Takeaway:</strong> The combination of universal structural tokenization and local scam data completely eliminated false negatives on Indian scams while reducing benchmark misses by 28.6%.
+      </p>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Scam Alert for Seniors &bull; Muhammad Farsheen KV & Sana Fathima Sidheeque</span>
+    <span>Empathise &bull; Define &bull; Ideate &bull; Prototype &bull; Test</span>
+  </div>
+</div>
+
+<!-- ================= SLIDE 6: USER TEST & WARNING UI ================= -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="title-area">
+      <span>Stage 5: Testing with Seniors</span>
+      <h2>User Testing, Senior Warning UI & Impact</h2>
+    </div>
+    <div class="slide-number">Slide 06 / 06</div>
+  </div>
+
+  <div class="slide-body">
+    <div class="col-2">
+      <div class="card card-red">
+        <h3>Senior-Friendly Warning Interface</h3>
+        <div style="background: #ffffff; border: 2px solid #ef4444; border-radius: 6px; padding: 10px; font-size: 8.5pt;">
+          <div style="font-weight: 800; color: #dc2626; font-size: 10pt; margin-bottom: 4px;">
+            ⚠️ STOP! DO NOT CLICK ANY LINK
+          </div>
+          <p style="margin: 0 0 4px 0; color: #1e293b;">
+            This looks like a <strong>SCAM TRAP</strong> trying to steal your money.
+          </p>
+          <ul style="margin: 0 0 6px 0; padding-left: 16px; font-size: 8pt;">
+            <li>Never share OTP, PIN, or passwords.</li>
+            <li><strong>PAUSE & CALL YOUR FAMILY:</strong> Show this SMS to your son or daughter.</li>
+          </ul>
+          <div style="background: #fef2f2; border-left: 3px solid #dc2626; padding: 4px 8px; font-size: 7.8pt; color: #991b1b;">
+            <strong>മലയാളം:</strong> ഇതൊരു വ്യാജ സന്ദേശമാണ്. ലിങ്കിൽ തൊടരുത്. ഒടിപി നൽകരുത്. ഉടൻ കുടുംബത്തെ വിളിക്കുക.
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-blue">
+        <h3>Live User Feedback & Changes Made</h3>
+        <ul>
+          <li><strong>K. Ramanathan (68):</strong> <em>“Knowing I have permission to 'Pause and Call my family' removes my shame.”</em></li>
+          <li><strong>Nabeesa Ummer (72):</strong> <em>“The big red cross and Malayalam warning made complete sense to me immediately.”</em></li>
+          <li><strong>Design Iteration Made:</strong>
+            <ol style="margin-top: 4px; padding-left: 14px; font-size: 8pt;">
+              <li>Added bilingual Malayalam support for regional accessibility.</li>
+              <li>Embedded a social reassurance circuit-breaker (encouraging family contact without shame).</li>
+            </ol>
+          </li>
+        </ul>
+        <div style="margin-top: 8px; font-size: 7.8pt; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 4px;">
+          <strong>Dataset Citation:</strong> Almeida, T. & Hidalgo, J. (2011). SMS Spam Collection [Dataset]. UCI ML Repository.<br>
+          <strong>AI Disclosure:</strong> Antigravity AI used for code debugging & slide structuring.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span>Scam Alert for Seniors &bull; Muhammad Farsheen KV & Sana Fathima Sidheeque</span>
+    <span>Empathise &bull; Define &bull; Ideate &bull; Prototype &bull; Test</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Intermediate video render artifacts (source scripts in _scripts/ and final MP4 in 05_Final/)
+_video_assets/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

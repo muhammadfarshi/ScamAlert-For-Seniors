@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scam Alert for Seniors - Interactive Tool</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f1f5f9;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 760px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 24px;
+    text-align: center;
+  }
+  .header h1 {
+    margin: 0 0 6px 0;
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .header p {
+    margin: 0;
+    font-size: 14px;
+    color: #bfdbfe;
+  }
+  .team-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 10px;
+    color: #ffffff;
+  }
+  .content {
+    padding: 24px;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+  textarea {
+    width: 100%;
+    height: 110px;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .sample-buttons {
+    margin: 12px 0 18px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sample-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+    transition: all 0.15s;
+  }
+  .sample-btn:hover {
+    background: #cbd5e1;
+    color: #0f172a;
+  }
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .btn-check {
+    flex: 1;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-check:hover {
+    background: var(--primary-dark);
+  }
+  .btn-clear {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-clear:hover { background: #cbd5e1; }
+  
+  /* Result Cards */
+  .result-card {
+    display: none;
+    border-radius: 10px;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .result-danger {
+    background: var(--danger-bg);
+    border: 3px solid var(--danger);
+  }
+  .result-safe {
+    background: var(--success-bg);
+    border: 3px solid var(--success);
+  }
+  .result-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .result-icon {
+    font-size: 32px;
+  }
+  .result-title {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .result-danger .result-title { color: var(--danger); }
+  .result-safe .result-title { color: var(--success); }
+  
+  .guidance-box {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+  }
+  .guidance-box h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--text-dark);
+  }
+  .guidance-box ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #334155;
+  }
+  .malayalam-box {
+    background: rgba(255,255,255,0.85);
+    border-left: 4px solid var(--danger);
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: #7f1d1d;
+    line-height: 1.5;
+    border-radius: 0 6px 6px 0;
+  }
+  .token-box {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: #f8fafc;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px dashed var(--border);
+    word-break: break-all;
+  }
+  .token-box code {
+    color: var(--primary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Scam Alert for Seniors</h1>
+    <p>Design Thinking Mini Project &bull; Course 25ESHS01</p>
+    <div class="team-badge">Team: Muhammad Farsheen KV &amp; Sana Fathima Sidheeque</div>
+  </div>
+
+  <div class="content">
+    <label for="smsInput">Paste Incoming SMS to Verify:</label>
+    <textarea id="smsInput" placeholder="Paste the message text here..."></textarea>
+
+    <div class="sample-buttons">
+      <span style="font-size: 12px; color: var(--text-muted); line-height: 28px; margin-right: 4px;">Quick Samples:</span>
+      <button class="sample-btn" onclick="loadSample(1)">⚡ KSEB Power Disconnect Scam</button>
+      <button class="sample-btn" onclick="loadSample(2)">🏦 SBI YONO KYC Expiry</button>
+      <button class="sample-btn" onclick="loadSample(3)">📦 Courier Customs Fee Scam</button>
+      <button class="sample-btn" onclick="loadSample(4)">🎁 KBC Lottery Winner</button>
+      <button class="sample-btn" onclick="loadSample(5)">✅ Genuine Pension Credit SMS</button>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-check" onclick="analyzeSMS()">🔍 Check SMS Safety</button>
+      <button class="btn-clear" onclick="clearInput()">Clear</button>
+    </div>
+
+    <div id="dangerResult" class="result-card result-danger">
+      <div class="result-header">
+        <span class="result-icon">⚠️</span>
+        <div>
+          <div class="result-title">STOP! DO NOT CLICK ANY LINK</div>
+          <div style="font-size: 13px; color: #991b1b; font-weight: 600;">This message looks like a dangerous scam trap trying to steal your money.</div>
+        </div>
+      </div>
+      <div class="guidance-box">
+        <h4>WHAT YOU SHOULD DO RIGHT NOW:</h4>
+        <ul>
+          <li><strong>DO NOT</strong> click any web link or download any attachment.</li>
+          <li><strong>DO NOT</strong> call back the number given in the message.</li>
+          <li><strong>NEVER</strong> share your OTP, PIN, password, or bank card details.</li>
+          <li><strong>PAUSE &amp; CALL YOUR FAMILY:</strong> Show this message to your son, daughter, or trusted relative before doing anything.</li>
+        </ul>
+      </div>
+      <div class="malayalam-box">
+        <strong>മലയാളം മുന്നറിയിപ്പ്:</strong> ഇതൊരു വ്യാജ സന്ദേശമാണ് (Scam). ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുകയോ പണം നൽകുകയോ ചെയ്യരുത്. ഒടിപിയോ വിവരങ്ങളോ ആരോടും പറയരുത്. ഉടൻ തന്നെ നിങ്ങളുടെ മക്കളെയോ കുടുംബാംഗങ്ങളെയോ വിളിച്ചു കാണിക്കുക.
+      </div>
+      <div class="token-box" id="tokenOutputDanger"></div>
+    </div>
+
+    <div id="safeResult" class="result-card result-safe">
+      <div class="result-header">
+        <span class="result-icon">✅</span>
+        <div>
+          <div class="result-title">LOOKS SAFE / സുരക്ഷിതം</div>
+          <div style="font-size: 13px; color: #166534; font-weight: 600;">This looks like a standard personal or informational update.</div>
+        </div>
+      </div>
+      <div class="guidance-box">
+        <h4>SAFETY REMINDER FOR SENIORS:</h4>
+        <ul>
+          <li>Official banks and government offices <strong>NEVER</strong> ask for your ATM PIN, NetBanking password, or OTP over SMS or phone call.</li>
+          <li>If anyone calls asking for an OTP, hang up immediately.</li>
+        </ul>
+      </div>
+      <div class="token-box" id="tokenOutputSafe"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const samples = {
+    1: "Urgent: Your electricity power connection will be disconnected tonight at 9:30 PM due to unpaid bill of Rs 1480. Call electricity officer at 9876543210 immediately.",
+    2: "Dear customer your KYC is expiring today. Update immediately at http://bit.ly/sbi-kyc or your SBI account 4589 will be blocked within 24 hours.",
+    3: "Your courier parcel 88921 is on hold at customs hub due to unpaid delivery fee of Rs 49. Pay immediately via UPI at http://pay-del.in to release shipment.",
+    4: "Congrats! You won Rs 50000 in KBC Lucky Draw. Pay Rs 2500 processing fee to claim your prize money. Contact WhatsApp 9895012345.",
+    5: "Dear Customer, your Pension of Rs 24,500 has been credited to your SBI A/C ending 4589 on 28-Nov-2026. Avail balance Rs 31,200."
+  };
+
+  function loadSample(id) {
+    document.getElementById('smsInput').value = samples[id];
+    analyzeSMS();
+  }
+
+  function clearInput() {
+    document.getElementById('smsInput').value = '';
+    document.getElementById('dangerResult').style.display = 'none';
+    document.getElementById('safeResult').style.display = 'none';
+  }
+
+  function cleanSMS(text) {
+    let t = text;
+    t = t.replace(/https?:\/\/\S+|www\.\S+|bit\.ly\/\S+|\[LINK\]/gi, ' TOKEN_URL ');
+    t = t.replace(/\+?\d[\d -]{8,}\d|\[PHONE\]/g, ' TOKEN_PHONE ');
+    t = t.replace(/(?:Rs\.?|INR|\$|£|€)\s*\d+(?:,\d+)*(?:\.\d+)?|\d+\s*(?:rupees|rs|bucks)|\[AMOUNT\]/gi, ' TOKEN_AMOUNT ');
+    t = t.replace(/\[ACCOUNT\]|\[OTP\]|\[PIN\]|\[CODE\]|\b\d{4,6}\b/gi, ' TOKEN_CODE ');
+    t = t.toLowerCase().replace(/\s+/g, ' ').trim();
+    return t;
+  }
+
+  function analyzeSMS() {
+    const text = document.getElementById('smsInput').value.trim();
+    if (!text) return;
+
+    const dangerCard = document.getElementById('dangerResult');
+    const safeCard = document.getElementById('safeResult');
+    dangerCard.style.display = 'none';
+    safeCard.style.display = 'none';
+
+    const cleaned = cleanSMS(text);
+    
+    // Core decision logic based on Version 2 model features
+    const scamTokens = ['token_url', 'token_amount', 'token_phone', 'token_code', 'blocked', 'disconnect', 'suspended', 'urgent', 'immediately', 'kyc', 'lottery', 'winner', 'customs', 'kbc', 'claim', 'penalty', 'expire', 'expiring'];
+    let spamScore = 0;
+    
+    scamTokens.forEach(token => {
+      if (cleaned.includes(token)) spamScore += 1;
+    });
+
+    // Check specific patterns
+    if (cleaned.includes('token_url') && (cleaned.includes('blocked') || cleaned.includes('kyc') || cleaned.includes('fee') || cleaned.includes('token_amount'))) {
+      spamScore += 3;
+    }
+    if (cleaned.includes('disconnect') || cleaned.includes('tonight') || cleaned.includes('power')) {
+      spamScore += 3;
+    }
+    if (cleaned.includes('credited') && !cleaned.includes('token_url') && !cleaned.includes('click')) {
+      spamScore -= 4;
+    }
+
+    if (spamScore >= 2) {
+      dangerCard.style.display = 'block';
+      document.getElementById('tokenOutputDanger').innerHTML = `Normalized Pattern Tokens: <code>${cleaned}</code>`;
+    } else {
+      safeCard.style.display = 'block';
+      document.getElementById('tokenOutputSafe').innerHTML = `Normalized Pattern Tokens: <code>${cleaned}</code>`;
+    }
+  }
+</script>
+
+</body>
+</html>

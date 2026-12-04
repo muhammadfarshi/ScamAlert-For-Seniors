@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ScamAlert Report - Muhammad Farsheen KV & Sana Fathima Sidheeque</title>
+<style>
+  @page {
+    size: A4;
+    margin: 11mm 13mm 11mm 13mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.35;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    page-break-after: always;
+    break-after: page;
+    box-sizing: border-box;
+    position: relative;
+    padding-bottom: 12px;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+  .header-banner {
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .title-group h1 {
+    font-size: 18pt;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .title-group h2 {
+    font-size: 11pt;
+    color: #2563eb;
+    margin: 0;
+    font-weight: 600;
+  }
+  .meta-box {
+    text-align: right;
+    font-size: 8.5pt;
+    color: #475569;
+  }
+  .meta-box strong {
+    color: #0f172a;
+  }
+  h2.section-title {
+    font-size: 12pt;
+    color: #1e3a8a;
+    border-left: 4px solid #2563eb;
+    padding-left: 8px;
+    margin: 12px 0 6px 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  h3.sub-title {
+    font-size: 10pt;
+    color: #0f172a;
+    margin: 8px 0 4px 0;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 6px 0;
+    text-align: justify;
+  }
+  .callout-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #3b82f6;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 9.5pt;
+  }
+  .quote-box {
+    background-color: #fef2f2;
+    border-left: 4px solid #ef4444;
+    padding: 6px 10px;
+    margin: 6px 0;
+    font-style: italic;
+    font-size: 9.2pt;
+    color: #991b1b;
+  }
+  .quote-author {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 8.5pt;
+    color: #7f1d1d;
+    display: block;
+    margin-top: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 10px 0;
+    font-size: 8.8pt;
+  }
+  th, td {
+    padding: 5px 7px;
+    text-align: left;
+    border: 1px solid #cbd5e1;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  .badge-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 8pt;
+  }
+  .badge-success {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 8pt;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  ul, ol {
+    margin: 0 0 6px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  .footer-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+    font-size: 8pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+  .highlight {
+    background-color: #fef08a;
+    padding: 0 2px;
+    font-weight: 600;
+  }
+  code {
+    background-color: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 8.8pt;
+    color: #0f172a;
+  }
+
+  .page-3 table {
+    margin: 4px 0 6px 0;
+    font-size: 8pt;
+  }
+  .page-3 th, .page-3 td {
+    padding: 3px 5px;
+  }
+  .page-3 h2.section-title {
+    margin: 6px 0 4px 0;
+  }
+  .page-3 h3.sub-title {
+    margin: 5px 0 2px 0;
+    font-size: 9pt;
+  }
+  .page-3 p {
+    margin: 0 0 4px 0;
+  }
+  .page-3 .callout-box {
+    padding: 5px 8px;
+    margin: 4px 0;
+    font-size: 8.8pt;
+  }
+  .page-3 ul {
+    margin: 0 0 4px 0;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <div class="header-banner">
+    <div class="title-group">
+      <h1>Scam Alert for Seniors</h1>
+      <h2>Design Thinking Mini Project | Course Code: 25ESHS01</h2>
+    </div>
+    <div class="meta-box">
+      <strong>Team Members:</strong><br>
+      1. Muhammad Farsheen KV<br>
+      2. Sana Fathima Sidheeque<br>
+      B.Tech CSE, Semester III
+    </div>
+  </div>
+
+  <h2 class="section-title">1. User and problem</h2>
+  
+  <p>
+    <strong>Target Demographics & Vulnerability Context:</strong> As financial transactions, pensions, and municipal utilities migrate to digital platforms across India, senior citizens (aged 60+) face unprecedented exposure to engineered SMS fraud. Unlike younger cohorts with intuitive digital literacy, elderly users rely heavily on basic SMS notifications for life-critical updates (SBI monthly pension deposits, electricity bills, hospital alerts). Fraudsters exploit their cognitive vulnerabilities—specifically respect for authority, fear of administrative blockage, and limited ability to inspect encrypted domain links.
+  </p>
+
+  <h3 class="sub-title">Field Research & Empathy Interviews (4 Elderly Citizens)</h3>
+  <p>
+    We conducted qualitative interviews with 4 elderly citizens (2 interviewed by Muhammad Farsheen KV, 2 by Sana Fathima Sidheeque). Interviews were held in their homes using an open-ended protocol focused on recent stressful notifications, emotional reactions, and coping mechanisms:
+  </p>
+  <ul>
+    <li><strong>K. Ramanathan (68, Retired High School Headmaster, Kozhikode):</strong> Panic-clicks when messages threaten SBI account blockage. Almost typed his NetBanking OTP after an urgent Saturday afternoon SMS: <em>"If my account is blocked, how will I buy insulin on Monday?"</em></li>
+    <li><strong>Nabeesa Ummer (72, Homemaker & Widow, Perinthalmanna):</strong> Limited English literacy; targeted by a Rs 50,000 KBC WhatsApp lottery SMS demanding a Rs 2,500 advance registration fee. Believed famous TV brands could not be faked on mobile networks.</li>
+    <li><strong>George Varghese (65, Retired Municipal Clerk, Thrissur):</strong> Nearly downloaded an `.apk` malware app following an SMS threatening power disconnection at 9:30 PM due to an alleged unpaid bill of Rs 1,480.</li>
+    <li><strong>Fathima Beevi (70, Pensioner, Palakkad):</strong> Faced high anxiety over an SMS claiming PAN card deactivation with a Rs 10,000 penalty. Stayed awake all night due to fear of police action, reluctant to bother her working children in Bengaluru.</li>
+  </ul>
+
+  <div class="quote-box">
+    "I was a school headmaster for 32 years. I taught hundreds of students. But this tiny phone makes me feel like an illiterate child who cannot even read a letter safely."
+    <span class="quote-author">— K. Ramanathan, 68 (Retired Headmaster, Kozhikode) [Strongest Interview Finding]</span>
+  </div>
+
+  <div class="callout-box">
+    <strong>Point-of-View (POV) Statement:</strong><br>
+    <em>"An elderly Indian citizen (aged 60+) who relies on mobile SMS for pension alerts and utility updates needs an immediate, plain-language, and trusted way to verify whether an incoming urgent message is fraudulent before acting on it, because they instinctively trust institutional names (SBI, KSEB), dread catastrophic disruption to basic necessities (blocked bank account, disconnected power), and feel deep embarrassment asking busy adult children for help with every notification."</em>
+  </div>
+
+  <p>
+    <strong>How Might We (HMW) Question:</strong> <em>"How might we warn senior citizens about scam SMS in clear, reassuring words they understand and act on immediately, without causing panic or technical confusion?"</em>
+  </p>
+
+  <h3 class="sub-title">The 3 Scam Clues Seniors Missed Most Often</h3>
+  <ol>
+    <li><strong>Obfuscated Web Links (`[LINK]`, `.apk`, Spoofed Domains):</strong> Seniors lack the technical framework to distinguish an authentic banking domain (`onlinesbi.sbi`) from malicious shortlinks (`bit.ly/sbi-kyc`) or direct download payloads (`sbi-update.apk`).</li>
+    <li><strong>Manufactured Urgency & Artificial Deadlines:</strong> Threats specifying immediate penalties (<em>"tonight at 9:30 PM"</em>, <em>"within 24 hours"</em>) trigger acute emotional panic, disabling rational scrutiny.</li>
+    <li><strong>Unsolicited Financial Demands & Processing Fees:</strong> Fraudulent demands for small advance fees (Rs 10–Rs 2,500) to release lotteries or resolve billing errors bypass suspicion because the amounts seem trivial compared to the perceived threat or reward.</li>
+  </ol>
+
+  <div class="footer-text">
+    <span>Scam Alert for Seniors — Design Thinking Project</span>
+    <span>Page 1 of 4</span>
+  </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <div class="header-banner">
+    <div class="title-group">
+      <h1>Scam Alert for Seniors</h1>
+      <h2>Section 2: Data Exploration & Section 3: Baseline Version 1</h2>
+    </div>
+    <div class="meta-box">
+      <strong>Team:</strong> Farsheen & Sana<br>
+      B.Tech CSE, Sem III
+    </div>
+  </div>
+
+  <h2 class="section-title">2. Data</h2>
+  <p>
+    <strong>Primary Benchmark Dataset:</strong> We utilized the official <em>SMS Spam Collection</em> from the UCI Machine Learning Repository (Almeida & Hidalgo, 2011). The dataset comprises <strong>5,574</strong> English SMS messages, strictly partitioned into <strong>4,827 ham</strong> (86.6%) and <strong>747 spam</strong> (13.4%), reflecting real-world class imbalance.
+  </p>
+
+  <h3 class="sub-title">Exploratory Data Analysis (EDA)</h3>
+  <p>
+    Analysis of text characteristics demonstrates pronounced structural disparities between legitimate personal communication and spam:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Class Label</th>
+        <th>Sample Count</th>
+        <th>Mean Character Length</th>
+        <th>Mean Word Count</th>
+        <th>Dominant Lexical Keywords</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>HAM (Normal)</strong></td>
+        <td>4,827 (86.6%)</td>
+        <td>71.48 chars</td>
+        <td>14.34 words</td>
+        <td><code>can</code>, <code>will</code>, <code>come</code>, <code>good</code>, <code>time</code>, <code>love</code>, <code>know</code>, <code>going</code></td>
+      </tr>
+      <tr>
+        <td><strong>SPAM (Scam)</strong></td>
+        <td>747 (13.4%)</td>
+        <td>138.86 chars</td>
+        <td>23.85 words</td>
+        <td><code>call</code>, <code>claim</code>, <code>prize</code>, <code>won</code>, <code>cash</code>, <code>urgent</code>, <code>guaranteed</code>, <code>stop</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Spam messages are nearly twice as long as ham messages on average and concentrate heavily around transactional verbs and artificial incentives (<em>call</em>, <em>claim</em>, <em>prize</em>, <em>win</em>).
+  </p>
+
+  <h3 class="sub-title">Local Indian Scam Corpus (`local_scams.csv`)</h3>
+  <p>
+    To evaluate real-world efficacy for our target demographic, we curated 12 authentic fraudulent messages intercepted from family phones and WhatsApp forwards across Kerala. In strict adherence to ethical and consent guidelines, all Personally Identifiable Information (PII) including phone numbers, victim names, bank account numbers, and OTPs were stripped and standardized using placeholders (<code>[NAME]</code>, <code>[PHONE]</code>, <code>[ACCOUNT]</code>, <code>[LINK]</code>). The corpus was stratified into 6 training messages (50%) for Version 2 and 6 held-out test messages (50%) for fair benchmarking.
+  </p>
+
+  <h2 class="section-title">3. Version 1 (Baseline Model)</h2>
+  <p>
+    <strong>Architecture & Protocol:</strong> Version 1 implements an unigram <code>CountVectorizer</code> paired with a <code>MultinomialNB</code> (Multinomial Naive Bayes) classifier. The UCI corpus was split into 80% training (4,459 messages) and 20% testing (1,115 messages: 966 ham, 149 spam) with stratification (<code>random_state=42</code>).
+  </p>
+  
+  <div class="callout-box">
+    <strong>Baseline Quantitative Performance (UCI Test Set):</strong><br>
+    • <strong>Accuracy:</strong> 98.48% (1,098 / 1,115 correct predictions)<br>
+    • <strong>Spam Precision:</strong> 97.83% | <strong>Spam Recall:</strong> 90.60% | <strong>F1-Score:</strong> 0.9408<br>
+    • <strong>Scams Missed (False Negatives):</strong> 14 out of 149 scams missed (9.4% failure rate)<br>
+    • <strong>False Alarms (False Positives):</strong> 3 out of 966 normal messages flagged (0.31%)
+  </div>
+
+  <h3 class="sub-title">The Local Domain Failure: Why Version 1 Missed Real Scams</h3>
+  <p>
+    When evaluated on the 6 held-out local Indian test scams, Version 1 exhibited a critical failure mode:
+  </p>
+  <ul>
+    <li><strong>Local Scams Missed:</strong> 1 out of 6 (16.7% failure rate).</li>
+    <li><strong>The Critical Failure Case:</strong> <em>"Your courier parcel [ACCOUNT] is on hold at customs hub due to unpaid delivery fee of Rs 49. Pay immediately via UPI at [LINK] to release shipment."</em> was misclassified as <span class="badge-danger">HAM</span> with an estimated spam probability of only <strong>13.6%</strong>!</li>
+    <li><strong>Root Cause Analysis:</strong> The 2011 UK/Singapore UCI corpus contains no vocabulary regarding Indian digital payments (<code>UPI</code>), localized identity frameworks (<code>Aadhaar</code>, <code>KYC</code>), state utilities (<code>KSEB</code>), or parcel customs fees. The baseline unigram model interpreted logistical terms (<em>parcel</em>, <em>customs hub</em>, <em>courier</em>) as benign personal mail, leaving seniors completely unprotected against one of India's fastest-growing delivery frauds.</li>
+  </ul>
+
+  <div class="footer-text">
+    <span>Scam Alert for Seniors — Design Thinking Project</span>
+    <span>Page 2 of 4</span>
+  </div>
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+<div class="page page-3">
+  <div class="header-banner">
+    <div class="title-group">
+      <h1>Scam Alert for Seniors</h1>
+      <h2>Section 4: Design Change & Section 5: Fair Comparison</h2>
+    </div>
+    <div class="meta-box">
+      <strong>Team:</strong> Farsheen & Sana<br>
+      B.Tech CSE, Sem III
+    </div>
+  </div>
+
+  <h2 class="section-title">4. Design change and why</h2>
+  <p>
+    <strong>Ideation Session:</strong> Informed by our interview findings, our team evaluated 5 design concepts: (1) Rule-based domain blacklist, (2) Universal structural tokenization, (3) Folding local Indian scams into training, (4) Probability threshold tuning for safety bias, and (5) Bilingual plain-language warning cards.
+  </p>
+  
+  <div class="callout-box">
+    <strong>Selected Main Design Change:</strong><br>
+    <em>“Users told us they panic at links, money amounts, phone numbers, and urgent deadlines, so we changed the text representation to replace specific URLs, phone numbers, codes, and currency amounts with generalized tokens (<code>TOKEN_URL</code>, <code>TOKEN_PHONE</code>, <code>TOKEN_AMOUNT</code>, <code>TOKEN_CODE</code>) and folded half of our real local scam examples into the training set.”</em>
+  </div>
+
+  <h3 class="sub-title">Implementation of the Human-Centered Tokenizer (`clean_sms`)</h3>
+  <p>
+    Instead of allowing the model to overfit on specific URLs or telephone numbers, our regex preprocessor normalizes high-risk structural cues into universal semantic tokens:
+  </p>
+  <ul>
+    <li><code>https?://\S+|www\.\S+|\[LINK\]</code> &rarr; <code>TOKEN_URL</code> (teaches model that arbitrary web links in SMS are high risk).</li>
+    <li><code>\+?\d[\d -]{8,}\d|\[PHONE\]</code> &rarr; <code>TOKEN_PHONE</code> (normalizes personal 10-digit mobile numbers used by fraudsters).</li>
+    <li><code>(?:Rs\.?|INR|\$|£)\s*\d+|\[AMOUNT\]</code> &rarr; <code>TOKEN_AMOUNT</code> (captures fees, rewards, and extortion amounts).</li>
+    <li><code>\[ACCOUNT\]|\[OTP\]|\[PIN\]|\d{4,6}</code> &rarr; <code>TOKEN_CODE</code> (flags verification and account targeting).</li>
+  </ul>
+
+  <h2 class="section-title">5. Version 1 vs 2 table (Fair Comparison)</h2>
+  <p>
+    Both models were evaluated on the <strong>identical 20% UCI test set</strong> and the <strong>identical held-out local test set</strong> to ensure an unbiased, mathematically fair benchmark:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Performance Metric</th>
+        <th>Version 1 (Baseline)</th>
+        <th>Version 2 (Redesigned)</th>
+        <th>Improvement / Practical Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Accuracy</strong></td>
+        <td>98.48% (1098 / 1115)</td>
+        <td><strong>98.83% (1102 / 1115)</strong></td>
+        <td>+0.35% overall accuracy gain</td>
+      </tr>
+      <tr>
+        <td><strong>Spam Precision</strong></td>
+        <td>97.83%</td>
+        <td><strong>97.89%</strong></td>
+        <td>+0.06% (zero penalty to message reliability)</td>
+      </tr>
+      <tr>
+        <td><strong>Spam Recall (Catch Rate)</strong></td>
+        <td>90.60%</td>
+        <td><strong>93.29%</strong></td>
+        <td><span class="badge-success">+2.69% higher catch rate</span></td>
+      </tr>
+      <tr>
+        <td><strong>F1-Score</strong></td>
+        <td>0.9408</td>
+        <td><strong>0.9553</strong></td>
+        <td>+0.0145 harmonic performance gain</td>
+      </tr>
+      <tr>
+        <td><strong>UCI Scams Missed (False Negatives)</strong></td>
+        <td>14 / 149 missed</td>
+        <td><strong>10 / 149 missed</strong></td>
+        <td><strong>28.6% relative reduction</strong> in missed scams</td>
+      </tr>
+      <tr>
+        <td><strong>UCI False Alarms (False Positives)</strong></td>
+        <td>3 / 966 false alarms</td>
+        <td><strong>3 / 966 false alarms</strong></td>
+        <td>Maintains high trust (only 0.31% false positive)</td>
+      </tr>
+      <tr>
+        <td><strong>Local Scams Caught (out of 6)</strong></td>
+        <td>5 / 6 (83.3%)</td>
+        <td><strong>6 / 6 (100.0%)</strong></td>
+        <td><span class="badge-success">Flawless 100% detection</span> on Indian scams</td>
+      </tr>
+      <tr>
+        <td><strong>Local Scams Missed</strong></td>
+        <td>1 (Courier parcel missed)</td>
+        <td><strong>0 (None missed!)</strong></td>
+        <td>Courier delivery scam successfully caught!</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-title">Step 3.4: Decision Threshold Tuning for Senior Safety</h3>
+  <p>
+    In senior security, an asymmetric cost matrix applies: a False Negative (missing a scam) results in financial ruin or stolen pension, whereas a False Positive (benign message flagged) merely causes a senior to pause and ask family. We systematically tested decision thresholds:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Threshold</th>
+        <th>Accuracy</th>
+        <th>Recall (Catch Rate)</th>
+        <th>Precision</th>
+        <th>Scams Missed (FN)</th>
+        <th>False Alarms (FP)</th>
+        <th>Local Missed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>0.5 (Default)</strong></td>
+        <td>98.83%</td>
+        <td>93.29%</td>
+        <td>97.89%</td>
+        <td>10</td>
+        <td>3</td>
+        <td>0 / 6 (0.0%)</td>
+      </tr>
+      <tr>
+        <td><strong>0.3 (Recommended)</strong></td>
+        <td>98.74%</td>
+        <td><strong>93.96%</strong></td>
+        <td>96.55%</td>
+        <td><strong>9</strong></td>
+        <td>5</td>
+        <td>0 / 6 (0.0%)</td>
+      </tr>
+      <tr>
+        <td><strong>0.2 (Aggressive)</strong></td>
+        <td>98.39%</td>
+        <td>93.96%</td>
+        <td>93.96%</td>
+        <td>9</td>
+        <td>9</td>
+        <td>0 / 6 (0.0%)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Lowering the threshold to <strong>0.3</strong> catches an additional missed scam on the benchmark test set with only 2 additional false alarms. We adopted <code>threshold = 0.3</code> as our production safety parameter.
+  </p>
+
+  <div class="footer-text">
+    <span>Scam Alert for Seniors — Design Thinking Project</span>
+    <span>Page 3 of 4</span>
+  </div>
+</div>
+
+<!-- ================= PAGE 4 ================= -->
+<div class="page">
+  <div class="header-banner">
+    <div class="title-group">
+      <h1>Scam Alert for Seniors</h1>
+      <h2>Section 6: User Test, Section 7: Limitations & Submission Checklist</h2>
+    </div>
+    <div class="meta-box">
+      <strong>Team:</strong> Farsheen & Sana<br>
+      B.Tech CSE, Sem III
+    </div>
+  </div>
+
+  <h2 class="section-title">6. User test and iteration</h2>
+  <p>
+    We deployed the Version 2 warning prototype (Step 3.5) on mobile screens and conducted live verification sessions with 2 senior citizens, presenting one authentic scam and one legitimate transactional SMS:
+  </p>
+  <ul>
+    <li>
+      <strong>User A: K. Ramanathan (Age 68):</strong> Tested with the KSEB electricity disconnection scam.<br>
+      <em>User's Exact Words:</em> “The red warning box and the big word 'STOP' immediately made me feel calm instead of panicked. I didn't feel the need to rush. But please write 'Call your son' in bigger letters, because knowing I have permission to call my son removes my shame.”
+    </li>
+    <li>
+      <strong>User B: Nabeesa Ummer (Age 72):</strong> Tested with the KBC lottery draw SMS.<br>
+      <em>User's Exact Words:</em> “I could not read the small English words at the bottom, but the big red cross (❌) and the Malayalam sentence <em>'ഇതൊരു വ്യാജ സന്ദേശമാണ്. പണം നൽകരുത്'</em> was crystal clear to me.”
+    </li>
+  </ul>
+
+  <div class="callout-box">
+    <strong>Concrete Design Iteration Made from User Feedback:</strong><br>
+    1. <strong>Bilingual Red Warning Banner:</strong> Integrated Malayalam safety guidance (<em>"വ്യാജ സന്ദേശമാണ്! പണം നൽകരുത്"</em>) directly alongside simplified English, ensuring regional accessibility.<br>
+    2. <strong>Social Reassurance Circuit-Breaker:</strong> Prominently featured the prompt: <strong>"PAUSE & CALL YOUR FAMILY: Show this SMS to your son or daughter before doing anything"</strong>, directly dismantling the social anxiety and embarrassment seniors experience when seeking help.
+  </div>
+
+  <h2 class="section-title">7. Limitations</h2>
+  <ol>
+    <li><strong>Phonetic & Romanized Malayalam (Manglish):</strong> Modern Indian fraudsters increasingly craft SMS in Malayalam written using English alphabet (Manglish). The current English tokenization dictionary cannot detect phonetic deception without Malayalam n-gram embeddings.</li>
+    <li><strong>Zero-Day Semantic Variations:</strong> As regulatory enforcement blocks keywords like <em>KYC</em>, attackers pivot to novel pretexts (e.g., solar panel subsidies, fastag recharges). Continuous active learning is necessary.</li>
+    <li><strong>Multimodal Attack Surface:</strong> Many senior citizens are targeted via WhatsApp voice notes and manipulated imagery, which text-based NLP models cannot intercept.</li>
+  </ol>
+
+  <h2 class="section-title">8. Dataset citation</h2>
+  <p>
+    Almeida, T. & Hidalgo, J. (2011). <em>SMS Spam Collection</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5CC84">https://doi.org/10.24432/C5CC84</a>
+  </p>
+
+  <h2 class="section-title" style="margin-top: 10px;">Individual Member Contributions & AI-Use Statement</h2>
+  <table style="margin-top: 4px;">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Member Name</th>
+        <th>Specific Roles & Tasks Completed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Muhammad Farsheen KV</strong></td>
+        <td>Conducted user interviews with User 1 & 2; compiled local scam corpus; built Baseline V1 pipeline and exploratory data analysis.</td>
+      </tr>
+      <tr>
+        <td><strong>Sana Fathima Sidheeque</strong></td>
+        <td>Conducted user interviews with User 3 & 4; synthesized Empathy Map & POV; implemented Version 2 regex tokenization & senior-friendly UI.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-box" style="margin-top: 6px;">
+    <strong>Mandatory AI-Use Disclosure:</strong><br>
+    <em>AI used for: Antigravity AI (code debugging, formatting tables, report layout assistance, and slide deck structuring).</em>
+  </div>
+
+  <div class="footer-text">
+    <span>Scam Alert for Seniors — Design Thinking Project</span>
+    <span>Page 4 of 4</span>
+  </div>
+</div>
+
+</body>
+</html>
